@@ -2,53 +2,92 @@
 <html>
 <head>
   <style>
-    .link-block {
-      display: inline-block;
+    :root {
+      --accent: #2a6f97;
+      --accent-2: #468faf;
+      --ink: #1c2b33;
+      --muted: #5b6b73;
+      --card-border: #e4e9ec;
+      --soft-bg: #f4f7f9;
+    }
+    body { color: var(--ink); }
+    .link-block { display: inline-block; }
+    .badge { height: 28px; width: auto; cursor: pointer; transition: transform 0.2s ease; }
+    .badge:hover { transform: scale(1.06); }
+
+    .hero.pub-hero {
+      background: linear-gradient(135deg, #eef4f8 0%, #f7fafc 55%, #eef2f5 100%);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .publication-title {
+      background: linear-gradient(90deg, #14496b, #2a6f97 60%, #468faf);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .pub-venue-tag {
+      display: inline-block; margin-top: 0.4rem; padding: 0.25rem 0.9rem; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 0.85rem; letter-spacing: 0.4px;
     }
 
-    .badge {
-      height: 28px; /* Increase height */
-      width: auto; /* Maintain aspect ratio */
-      cursor: pointer;
-      transition: transform 0.2s ease;
+    .section .title.is-3 { position: relative; display: inline-block; }
+    .section .title.is-3::after {
+      content: ""; display: block; width: 56px; height: 3px; margin: 0.4rem auto 0;
+      border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
-    .badge:hover {
-      transform: scale(1.05); /* Optional: small hover effect */
+    .feature-card {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 1.25rem 1.5rem; height: 100%; box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .feature-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20,60,90,0.10); }
+    .feature-card h3 { margin-bottom: 0.5rem; color: #14496b; }
+
+    .teaser {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 1rem; box-shadow: 0 6px 24px rgba(20,60,90,0.08);
+    }
+
+    .results-table {
+      margin: 0 auto; border-collapse: collapse; font-size: 1.0rem;
+      box-shadow: 0 2px 10px rgba(20,60,90,0.06); border-radius: 8px; overflow: hidden;
+    }
+    .results-table th, .results-table td { padding: 0.45rem 0.9rem; text-align: center; border-bottom: 1px solid #e6ecef; }
+    .results-table thead th { background: var(--accent); color: #fff; border-bottom: none; font-weight: 600; }
+    .results-table tbody tr:nth-child(even) { background: #f3f7f9; }
+    .results-table td.rowhead, .results-table th.rowhead { text-align: left; font-weight: 600; }
+    .results-table td.best { font-weight: 700; color: #14496b; }
+    .results-table td.pos { color: #1a7f37; font-weight: 600; }
+    .results-table td.neg { color: #b3261e; font-weight: 600; }
+
+    .contrib-list { text-align: left; max-width: 60rem; margin: 0 auto; }
+    .contrib-list li { margin-bottom: 0.7rem; }
+
+    pre.bibtex {
+      background: #0f2733; color: #d7e6ee; border-radius: 10px; padding: 1.1rem 1.35rem;
+      text-align: left; font-size: 0.86rem; overflow-x: auto; max-width: 46rem; margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(15,39,51,0.25);
+    }
+    .metric-tag {
+      display: inline-block; background: rgba(42,111,151,0.10); color: var(--accent);
+      border-radius: 999px; padding: 0.12rem 0.55rem; font-weight: 700; font-size: 0.88rem;
+    }
+    .footer { background: linear-gradient(135deg, #eef4f8 0%, #f4f7f9 100%); }
   </style>
   <meta charset="utf-8">
   <meta name="description"
         content="DivLogicEval: A Framework for Benchmarking Logical Reasoning Evaluation in Large Language Models">
-  <!--<meta name="keywords" content="Tri-HE, large vision-language models, hallucination, object hallucination, relation hallucination, hallucination detection, hallucination mitigation, AIGC">-->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DivLogicEval: A Framework for Benchmarking Logical Reasoning Evaluation in Large Language Models</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>-->
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="../../images/favicon.png">
+  <link rel="icon" href="../../images/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/progressive-image.js/dist/progressive-image.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -57,53 +96,29 @@
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
 
-  <!-- Vendor Stylesheets -->
-  <!--=================js==========================-->
-  <link rel="stylesheet" href="./static/css/tab_gallery.css">
-  <link rel="stylesheet" href="./static/css/juxtapose.css">
-  <link rel="stylesheet" href="./static/css/image_card_fader.css">
-  <link rel="stylesheet" href="./static/css/image_card_slider.css">
 </head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
     <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </a>
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="https://ttchungc.github.io/">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
+      <span class="icon"><i class="fas fa-home"></i></span>
       </a>
       <div class="navbar-item has-dropdown is-hoverable">
-        <a class="navbar-link">
-          DivLogicEval (Logic Reasoning of LLMs)
-        </a>
+        <a class="navbar-link">DivLogicEval (Logic Reasoning of LLMs)</a>
         <div class="navbar-dropdown">
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">
-            InsightEmb (Agentic Retrieval)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">
-            Manyshot CoT (Understanding on ICL and CoT)
-          </a>
-          <a class="navbar-item" href="https://gorov.github.io/prelude/">
-            PRELUDE (Measuring Fluid Intelligence)
-          </a>
-          <a class="navbar-item" href="https://physico-benchmark.github.io/">
-            PhysiCo (Stochastic Parrot phenomenon in LLMs)
-          </a>
-          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">
-            Tri-HE (MLLM hallucination)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">
-            Selection-<i>p</i> &nbsp;(ICL compression)
-          </a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">InsightEmb (Agentic Retrieval)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">Manyshot CoT (Understanding on ICL and CoT)</a>
+          <a class="navbar-item" href="https://gorov.github.io/prelude/">PRELUDE (Measuring Fluid Intelligence)</a>
+          <a class="navbar-item" href="https://physico-benchmark.github.io/">PhysiCo (Stochastic Parrot phenomenon in LLMs)</a>
+          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">Tri-HE (MLLM hallucination)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">Selection-<i>p</i> &nbsp;(ICL compression)</a>
         </div>
       </div>
     </div>
@@ -111,80 +126,35 @@
 </nav>
 
 
-<section class="hero">
+<section class="hero pub-hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <h1 class="title is-2 publication-title">DivLogicEval: A Framework for Benchmarking Logical Reasoning Evaluation in Large Language Models</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://lemaoliu.github.io/">Lemao Liu</a><sup>2</sup>,
-            <span class="author-block">
-              <a href="https://sites.google.com/site/moyunlp/">Mo Yu</a><sup>3</sup>,</span>
-              </span>
-            <span class="author-block">
-              <a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1</sup>
-            </span>
+            <span class="author-block"><a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://lemaoliu.github.io/">Lemao Liu</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://sites.google.com/site/moyunlp/">Mo Yu</a><sup>3</sup>,</span>
+            <span class="author-block"><a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1</sup></span>
           </div>
 
           <div class="is-size-5 publication-authors">
             <sup>1</sup><span class="author-block">The Hong Kong University of Science and Technology</span><br>
-            <sup>2</sup><span class="author-block">Fudan University</span> &nbsp
-            <sup>3</sup><span class="author-block">WeChat AI</span>
+            <sup>2</sup><span class="author-block">Fudan University</span> &nbsp;
+            <sup>3</sup><span class="author-block">WeChat AI, Tencent</span>
           </div>
+          <div><span class="pub-venue-tag">arXiv 2025</span></div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- PDF Link. 
-              <span class="link-block">
-                <a href="./static/images/Tri-HE.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>-->
-              <!-- Arxiv Link. -->
-              <!-- <span class="link-block">
-                <a 
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span> -->
-              <!-- Code Link. -->
-              <!-- <span class="link-block">
-                <a 
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span> -->
-                      <!-- * Paper -->
               <span class="link-block">
                 <a target="_blank" href="https://arxiv.org/pdf/2509.15587"
-                  ><img
-                    class="badge"
-                    src="https://img.shields.io/badge/Paper-PDF-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /><img
-                /></a>
+                  ><img class="badge" src="https://img.shields.io/badge/Paper-PDF-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /></a>
               </span>&nbsp;
-              <!-- * Dataset -->
               <span class="link-block">
-                <a
-                  target="_blank"
-                  href="https://huggingface.co/datasets/ttchungc/DivLogicEval"
-                  ><img
-                    class="badge"
-                    src="https://img.shields.io/badge/HuggingFace-Dataset-yellow?labelColor=lightgray&logo=huggingface" /><img
-                /></a>
+                <a target="_blank" href="https://huggingface.co/datasets/ttchungc/DivLogicEval"
+                  ><img class="badge" src="https://img.shields.io/badge/HuggingFace-Dataset-yellow?labelColor=lightgray&logo=huggingface" /></a>
               </span>
             </div>
           </div>
@@ -194,90 +164,160 @@
   </div>
 </section>
 
-<!--
-<section class="hero teaser">
+<section class="section" style="background-color: var(--soft-bg);">
   <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="teaser">
-        <img style='border:2px solid #000000' width="700" class="center" src="./static/images/compression.png">
-      </div>
-      <h2 style="font-size:17px;" class="subtitle has-text-centered">
-        <br>
-        Compression result by Selection-<i>p</i> on Subj task in-context learning demonstration under 10x compression rate.
-      </h2>
-    </div>
-  </div>
-</section>
--->
-
-<section class="section" style="background-color: #f1f1f1;">
-  <div class="container is-max-desktop">
-    <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Logic reasoning in natural language has been recognized as an important measure of human intelligence for Large Language Models (LLMs). Popular benchmarks may entangle multiple reasoning skills and thus provide unfaithful evaluations on the logic reasoning skill. Meanwhile, existing logic reasoning benchmarks are limited in language diversity and their distributions are deviated from the distribution of an ideal logic reasoning benchmark, which may lead to biased evaluation results. This paper thereby proposes a new classical logic benchmark DivLogicEval, consisting of natural sentences composed of diverse statements in a counterintuitive way. To ensure a more reliable evaluation, we also introduce a new evaluation metric that mitigates the influence of bias and randomness inherent in LLMs. Through experiments, we demonstrate the extent to which logical reasoning is required to answer the questions in DivLogicEval and compare the performance of different popular LLMs in conducting logical reasoning.
+            Logic reasoning in natural language has been recognized as an important measure of human intelligence for Large Language Models (LLMs).
+            Popular benchmarks may entangle multiple reasoning skills and thus provide unfaithful evaluations on the <em>logic</em> reasoning skill.
+            Meanwhile, existing logic reasoning benchmarks are limited in language diversity and their distributions deviate from the distribution of an ideal logic reasoning benchmark, which may lead to biased evaluation results.
+            This paper thereby proposes a new classical logic benchmark <strong>DivLogicEval</strong>, consisting of natural sentences composed of diverse statements in a counterintuitive way.
+            To ensure a more reliable evaluation, we also introduce a new evaluation metric that mitigates the influence of bias and randomness inherent in LLMs.
+            Through experiments, we demonstrate the extent to which logical reasoning is required to answer the questions in DivLogicEval and compare the performance of different LLMs in conducting logical reasoning.
           </p>
         </div>
       </div>
     </div>
-    <!--/ Abstract. -->
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2">DivLogicEval</h2>
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why a New Logic Benchmark?</h2>
+        <div class="content">
+          <ul class="contrib-list">
+            <li><strong>Entangled skills overestimate ability.</strong> Popular benchmarks (ReClor, LogiQA) mix commonsense and other reasoning with logic, so they can <em>overestimate</em> pure logical-reasoning ability. Prompting a model to <em>avoid</em> logical reasoning can paradoxically <em>improve</em> its score on them, but not on DivLogicEval.</li>
+            <li><strong>Counterintuitive, diverse statements.</strong> DivLogicEval composes natural sentences from SNLI/MNLI into propositional logic problems connected in a deliberately <em>counterintuitive</em> way, isolating logic from pretraining shortcuts.</li>
+            <li><strong>A debiasing metric.</strong> We propose <span class="metric-tag">PartialCircular</span> alongside Accuracy and Circular to mitigate the bias and randomness inherent in LLMs, giving a cleaner ranking of models.</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="teaser">
-      <center>
-        <img src="./static/images/construction.png" width="80%">
-      </center>
-    </div>
-    <br/>
-    <h2 style="font-size:17px;" class="subtitle has-text-centered">
-      <b>Illustration of the construction process.
-    </h2>
   </div>
 </section>
 
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Benchmark Construction</h2>
+        <div class="content has-text-justified" style="max-width: 60rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            Each instance starts from a propositional logic expression verifiable by an external logic solver,
+            is instantiated with diverse natural sentences, and is then concatenated with connectives in a
+            counterintuitive manner. The benchmark contains three GMAT-style question types:
+          </p>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-4">
+            <div class="feature-card has-text-justified">
+              <h3 class="title is-5">3c1e</h3>
+              <p>The content fails to imply three of the options while implying the remaining one.</p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="feature-card has-text-justified">
+              <h3 class="title is-5">3e1c</h3>
+              <p>The content implies three options while failing to imply the remaining one.</p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="feature-card has-text-justified">
+              <h3 class="title is-5">Missing Premise</h3>
+              <p>The necessary proposition guaranteeing the conclusion is removed; it becomes the correct option.</p>
+            </div>
+          </div>
+        </div>
+        <div class="teaser" style="margin-top: 2rem;">
+          <center><img src="./static/images/construction.png" width="80%"></center>
+        </div>
+        <h2 style="font-size:17px;" class="subtitle has-text-centered"><b>Illustration of the construction process.</b></h2>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="section" id="BibTeX" style="background-color: #f1f1f1;">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{chung2024divlogiceval,
-  title={DivLogicEval: A Framework for Benchmarking Logical Reasoning Evaluation in Large Language Models},
-  author={Chung, Tsz Ting and Liu, Lemao and Yu, Mo and Yeung, Dit-Yan},
-  journal={arXiv preprint arXiv:2509.15587},
-  year={2025}
-}</code></pre>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Evaluation</h2>
+        <div class="content has-text-justified" style="max-width: 60rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            We evaluate open- and closed-source LLMs (Mixtral, LLaMA&nbsp;3.3, Qwen&nbsp;2.5, Gemini, GPT-3.5, GPT-4, GPT-4o, o1-preview)
+            in zero-shot and few-shot settings. Three metrics are reported: <strong>Accuracy</strong>, <strong>Circular</strong>,
+            and the proposed <strong>PartialCircular</strong>, which gives a clearer separation between models than accuracy alone.
+          </p>
+        </div>
+        <div class="teaser">
+          <center><img src="./static/images/results_zeroshot.png" width="72%"></center>
+        </div>
+        <h2 style="font-size:17px;" class="subtitle has-text-centered"><b>Zero-shot performance across the three question types (overall, 3e1c, 3c1e, Missing Premise).</b></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Does It Really Test Logic?</h2>
+        <div class="content has-text-justified" style="max-width: 60rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            We prompt GPT-3.5 to answer <em>without</em> using logical reasoning (NoLR). On DivLogicEval, performance
+            <strong>drops</strong>, but on ReClor and LogiQA2 it paradoxically <strong>rises</strong> — evidence that
+            DivLogicEval depends on logic far more than existing linguistically diverse benchmarks.
+          </p>
+        </div>
+        <table class="results-table">
+          <thead>
+            <tr><th class="rowhead">Benchmark</th><th class="rowhead">Metric</th><th>Origin</th><th>NoLR</th><th>&Delta;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rowhead" rowspan="3">DivLogicEval</td><td class="rowhead">ACC</td><td>32.2</td><td>28.6</td><td class="neg">&minus;3.6</td></tr>
+            <tr><td class="rowhead">CIR</td><td>16.4</td><td>15.8</td><td class="neg">&minus;0.6</td></tr>
+            <tr><td class="rowhead">PC</td><td>6.3</td><td>5.2</td><td class="neg">&minus;1.1</td></tr>
+            <tr><td class="rowhead" rowspan="3">ReClor</td><td class="rowhead">ACC</td><td>57.3</td><td>59.8</td><td class="pos">+2.5</td></tr>
+            <tr><td class="rowhead">CIR</td><td>32.1</td><td>35.0</td><td class="pos">+2.9</td></tr>
+            <tr><td class="rowhead">PC</td><td>45.1</td><td>48.0</td><td class="pos">+2.9</td></tr>
+            <tr><td class="rowhead" rowspan="3">LogiQA2</td><td class="rowhead">ACC</td><td>51.9</td><td>53.2</td><td class="pos">+1.3</td></tr>
+            <tr><td class="rowhead">CIR</td><td>15.9</td><td>20.7</td><td class="pos">+4.8</td></tr>
+            <tr><td class="rowhead">PC</td><td>28.0</td><td>33.6</td><td class="pos">+5.6</td></tr>
+          </tbody>
+        </table>
+        <p class="is-size-7" style="margin-top: 0.75rem; color: #666;">
+          &Delta; = Origin &minus; NoLR. Negative on DivLogicEval (logic helps); positive on ReClor/LogiQA2 (other skills dominate).
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop content has-text-centered">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre class="bibtex">@article{chung2024divlogiceval,
+  title     = {DivLogicEval: A Framework for Benchmarking Logical Reasoning Evaluation in Large Language Models},
+  author    = {Chung, Tsz Ting and Liu, Lemao and Yu, Mo and Yeung, Dit-Yan},
+  journal   = {arXiv preprint arXiv:2509.15587},
+  year      = {2025}
+}</pre>
   </div>
 </section>
 
 
 <footer class="footer">
   <div class="container">
-    <!-- <div class="content has-text-centered">
-      <a class="icon-link"
-         href="./static/videos/nerfies_paper.pdf">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div> -->
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content">
-          <p>
-            <center>The website template was adapted from <a href="https://nerfies.github.io/">Nerfies</a>. We thank the authors for sharing the templates.
-            </center>
-          </p>
+          <p><center>The website template was adapted from <a href="https://nerfies.github.io/">Nerfies</a>. We thank the authors for sharing the templates.</center></p>
         </div>
       </div>
     </div>

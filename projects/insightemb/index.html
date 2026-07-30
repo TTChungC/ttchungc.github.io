@@ -2,45 +2,202 @@
 <html>
 <head>
   <style>
-    .link-block {
-      display: inline-block;
+    :root {
+      --accent: #2a6f97;
+      --accent-2: #468faf;
+      --ink: #1c2b33;
+      --muted: #5b6b73;
+      --card-border: #e4e9ec;
+      --soft-bg: #f4f7f9;
     }
 
+    body { color: var(--ink); }
+
+    .link-block { display: inline-block; }
+
     .badge {
-      height: 28px; /* Increase height */
-      width: auto; /* Maintain aspect ratio */
+      height: 28px;
+      width: auto;
       cursor: pointer;
       transition: transform 0.2s ease;
     }
+    .badge:hover { transform: scale(1.06); }
 
-    .badge:hover {
-      transform: scale(1.05); /* Optional: small hover effect */
+    /* ---------- Hero ---------- */
+    .hero.pub-hero {
+      background: linear-gradient(135deg, #eef4f8 0%, #f7fafc 55%, #eef2f5 100%);
+      border-bottom: 1px solid var(--card-border);
     }
+    .publication-title {
+      background: linear-gradient(90deg, #14496b, #2a6f97 60%, #468faf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .pub-venue-tag {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+    }
+
+    /* ---------- Teaser figure ---------- */
+    .teaser-figure {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 6px 24px rgba(20, 60, 90, 0.08);
+    }
+    .teaser-figure img { border-radius: 8px; display: block; margin: 0 auto; }
+    .figure-caption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Generic figure ---------- */
+    .paper-figure {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 16px rgba(20, 60, 90, 0.06);
+    }
+    .paper-figure img { display: block; margin: 0 auto; max-width: 100%; }
+
+    /* ---------- Section titles ---------- */
+    .section .title.is-3 { position: relative; display: inline-block; }
+    .section .title.is-3::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      margin: 0.4rem auto 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* ---------- Cards ---------- */
+    .method-stage, .highlight-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      height: 100%;
+      box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .method-stage:hover, .highlight-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(20,60,90,0.10);
+    }
+    .method-stage h3 { margin-bottom: 0.5rem; }
+    .stage-chip {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(42,111,151,0.10);
+      border-radius: 999px;
+      padding: 0.15rem 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- TL;DR ---------- */
+    .tldr-box {
+      background: linear-gradient(135deg, #14496b, #2a6f97);
+      color: #f2f7fa;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 8px 24px rgba(20,73,107,0.25);
+    }
+    .tldr-box strong { color: #cfe8f7; }
+
+    /* ---------- Tables ---------- */
+    .results-table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 1.02rem;
+      box-shadow: 0 2px 10px rgba(20,60,90,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .results-table th, .results-table td {
+      padding: 0.5rem 1.1rem;
+      text-align: center;
+      border-bottom: 1px solid #e6ecef;
+    }
+    .results-table thead th {
+      background: var(--accent);
+      color: #fff;
+      border-bottom: none;
+      font-weight: 600;
+    }
+    .results-table tbody tr:nth-child(even) { background: #f3f7f9; }
+    .results-table tbody tr:last-child td { border-bottom: 2px solid var(--accent); }
+    .results-table td.best, .results-table th.best { font-weight: 700; color: #14496b; }
+    .results-table td.rowhead, .results-table th.rowhead { text-align: left; font-weight: 600; }
+
+    /* ---------- Contribution list ---------- */
+    .contrib-list { text-align: left; max-width: 62rem; margin: 0 auto; }
+    .contrib-list li { margin-bottom: 0.7rem; }
+
+    /* ---------- Qualitative ---------- */
+    .qual-card {
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      height: 100%;
+      border: 1px solid var(--card-border);
+      background: #fff;
+    }
+    .qual-good { border-top: 4px solid #3d9970; }
+    .qual-bad { border-top: 4px solid #c0504d; }
+    .qual-tag {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .qual-good .qual-tag { color: #3d9970; }
+    .qual-bad .qual-tag { color: #c0504d; }
+
+    /* ---------- BibTeX ---------- */
+    pre.bibtex {
+      background: #0f2733;
+      color: #d7e6ee;
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      text-align: left;
+      font-size: 0.86rem;
+      overflow-x: auto;
+      max-width: 46rem;
+      margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(15,39,51,0.25);
+    }
+
+    .stat-strip {
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem;
+    }
+    .stat-chip {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 0.8rem 1.2rem; min-width: 150px; box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+    }
+    .stat-chip .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+    .stat-chip .stat-label { font-size: 0.8rem; color: var(--muted); }
   </style>
   <meta charset="utf-8">
   <meta name="description"
         content="InsightEmb: Learning Action-Intent Embeddings for Agentic Insight Retrieval">
-  <!--<meta name="keywords" content="Tri-HE, large vision-language models, hallucination, object hallucination, relation hallucination, hallucination detection, hallucination mitigation, AIGC">-->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>InsightEmb: Learning Action-Intent Embeddings for Agentic Insight Retrieval</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>-->
-
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
-
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
@@ -48,21 +205,13 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="../../images/favicon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/progressive-image.js/dist/progressive-image.css">
+  <link rel="icon" href="../../images/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
-
-  <!-- Vendor Stylesheets -->
-  <!--=================js==========================-->
-  <link rel="stylesheet" href="./static/css/tab_gallery.css">
-  <link rel="stylesheet" href="./static/css/juxtapose.css">
-  <link rel="stylesheet" href="./static/css/image_card_fader.css">
-  <link rel="stylesheet" href="./static/css/image_card_slider.css">
 </head>
 <body>
 
@@ -77,33 +226,19 @@
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="https://ttchungc.github.io/">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
+      <span class="icon"><i class="fas fa-home"></i></span>
       </a>
       <div class="navbar-item has-dropdown is-hoverable">
         <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">
           InsightEmb (Agentic Retrieval)
         </a>
         <div class="navbar-dropdown">
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">
-            Manyshot CoT (Understanding on CoT-ICL)
-          </a>
-          <a class="navbar-item" href="https://gorov.github.io/prelude/">
-            PRELUDE (Measuring Fluid Intelligence)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/divlogiceval/">
-            DivLogicEval (Logic Reasoning of LLMs)
-          </a>
-          <a class="navbar-item" href="https://physico-benchmark.github.io/">
-            PhysiCo (Stochastic Parrot phenomenon in LLMs)
-          </a>
-          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">
-            Tri-HE (MLLM hallucination)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">
-            Selection-<i>p</i> &nbsp;(ICL compression)
-          </a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">Manyshot CoT (Understanding on CoT-ICL)</a>
+          <a class="navbar-item" href="https://gorov.github.io/prelude/">PRELUDE (Measuring Fluid Intelligence)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/divlogiceval/">DivLogicEval (Logic Reasoning of LLMs)</a>
+          <a class="navbar-item" href="https://physico-benchmark.github.io/">PhysiCo (Stochastic Parrot phenomenon in LLMs)</a>
+          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">Tri-HE (MLLM hallucination)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">Selection-<i>p</i> &nbsp;(ICL compression)</a>
         </div>
       </div>
     </div>
@@ -111,72 +246,34 @@
 </nav>
 
 
-<section class="hero">
+<!-- ============================ HERO ============================ -->
+<section class="hero pub-hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <h1 class="title is-2 publication-title">InsightEmb: Learning Action-Intent Embeddings for Agentic Insight Retrieval</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="">Jiangnan Li</a><sup>2</sup>,</span>
-            <span class="author-block">
-              <a href="">Jie Zhou</a><sup>2</sup>,</span>
-            <span class="author-block">
-              <a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1†</sup>,</span>
-            <span class="author-block">
-              <a href="https://sites.google.com/site/moyunlp/">Mo Yu</a><sup>2†</sup>
-            </span>
+          <div class="is-size-5 publication-authors" style="margin-top:1rem;">
+            <span class="author-block"><a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="">Jiangnan Li</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="">Jie Zhou</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://sites.google.com/site/moyunlp/">Mo Yu</a><sup>2&dagger;</sup></span>
           </div>
-
           <div class="is-size-5 publication-authors">
             <sup>1</sup><span class="author-block">The Hong Kong University of Science and Technology</span><br>
-            <sup>2</sup><span class="author-block">WeChat AI</span>
+            <sup>2</sup><span class="author-block">WeChat AI, Tencent</span>
           </div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- PDF Link. 
               <span class="link-block">
-                <a href="./static/images/Tri-HE.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>-->
-              <!-- Arxiv Link. -->
-              <!-- <span class="link-block">
-                <a 
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span> -->
-              <!-- Code Link. -->
-              <!-- <span class="link-block">
-                <a 
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span> -->
-                      <!-- * Paper -->
-              <span class="link-block">
-                <a target="_blank" href="InsightEmb.pdf"
-                  ><img
-                    class="badge"
-                    src="https://img.shields.io/badge/Paper-PDF-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /><img
-                /></a>
+                <a target="_blank" href="InsightEmb.pdf"><img class="badge"
+                    src="https://img.shields.io/badge/Paper-PDF-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /></a>
               </span>&nbsp;
-
+              <span class="link-block">
+                <a target="_blank" href="https://github.com/ttchungc/InsightEmb"><img class="badge"
+                    src="https://img.shields.io/badge/Code-GitHub-black?&labelColor=lightgray&logo=github&logoColor=white" /></a>
+              </span>
             </div>
           </div>
         </div>
@@ -185,52 +282,363 @@
   </div>
 </section>
 
-<!--
-<section class="hero teaser">
+<!-- ============================ TEASER ============================ -->
+<section class="section">
   <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="teaser">
-        <img style='border:2px solid #000000' width="700" class="center" src="./static/images/compression.png">
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="teaser-figure has-text-centered">
+          <img src="./static/images/overview.png" alt="InsightEmb overview: shared situation-to-insight structure between math and agentic tasks">
+          <p class="figure-caption">
+            The same <em>situation &rarr; bottleneck &rarr; rule</em> structure appears in math reasoning and agentic execution.
+            InsightEmb learns this shared geometry from math data alone, then retrieves the bottleneck-resolving rule for agent states.
+          </p>
+        </div>
       </div>
-      <h2 style="font-size:17px;" class="subtitle has-text-centered">
-        <br>
-        Compression result by Selection-<i>p</i> on Subj task in-context learning demonstration under 10x compression rate.
-      </h2>
     </div>
   </div>
 </section>
--->
 
-<section class="section" style="background-color: #f1f1f1;">
+<!-- ============================ TL;DR ============================ -->
+<section class="section" style="padding-top:0;">
   <div class="container is-max-desktop">
-    <!-- Abstract. -->
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="tldr-box">
+          <h2 class="title is-4" style="color:#fff;">TL;DR</h2>
+          <p>
+            Retrieving the <strong>right strategic insight</strong> at each step is critical for LLM agents, but standard retrievers match
+            <strong>semantic similarity</strong>, not <strong>what unblocks progress</strong>. <strong>InsightEmb</strong> is a contrastive embedding model trained
+            <strong>only on math reasoning data</strong> that learns progress-oriented, action-intent matching &mdash; and it transfers zero-shot to
+            ALFWorld, WebShop, and ScienceWorld, beating the base embedder and reasoning-oriented retrievers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABSTRACT ============================ -->
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Retrieving precise strategic insights at each decision-making step is critical for Large Language Model (LLM) agents. However, training effective retrieval models is often hindered by a scarcity of in-domain data and the inherent discrepancy between surface-level semantic similarity and functional relevance. In this work, we demonstrate that insight retrieval is fundamentally a procedural matching problem—the task of mapping concrete situations to abstract guiding rules—and show that this capability is transferable across domains. We propose InsightEmb, a contrastive training framework designed to learn abstract reasoning insights by training exclusively on mathematical reasoning data. Without exposure to in-domain training data, InsightEmb significantly outperforms base embedding models on diverse tasks, including the ALFWorld embodied environment, WebShop online shopping interactions, and SRA-bench agentic skill retrieval. Our results bridge the existing gap in standard embedding models by introducing a reasoning-aware embedding space.
+            Self-improving agents accumulate reusable insights from prior trajectories, making retrieval increasingly important for turning accumulated experience into actionable guidance.
+            At each decision step, retrieving the right insight can help the agent progress toward its goal, a setting we refer to as <strong>agentic insight retrieval</strong>.
+            However, existing retrieval methods primarily model semantic similarity, while overlooking whether a retrieved insight resolves the agent's current decision bottleneck.
+            We propose <strong>InsightEmb</strong>, a contrastive embedding framework that learns transferable progress-oriented retrieval geometry using <em>only</em> mathematical reasoning data.
+            InsightEmb jointly learns to align concrete situations with abstract heuristic rules and to cluster reasoning trajectories with similar progress structures.
+            We evaluate InsightEmb on dynamic agent tasks and a static skill-retrieval benchmark.
+            Without any environment-specific training, InsightEmb improves over all these evaluations, surpassing the performance of existing reasoning embedding models.
+            These results suggest that the geometry of state-insight matching can transfer across domains, enabling effective training from publicly available reasoning data without expensive environment-specific supervision.
           </p>
         </div>
       </div>
     </div>
-    <!--/ Abstract. -->
+  </div>
+</section>
+
+<!-- ============================ CONTRIBUTIONS ============================ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Contributions</h2>
+        <div class="content">
+          <ul class="contrib-list">
+            <li><strong>Formulation.</strong> We frame agentic insight retrieval as <strong>goal-conditioned action-intent matching</strong>: relevance is whether an insight resolves the current bottleneck and enables progress, not semantic similarity alone.</li>
+            <li><strong>Method.</strong> We introduce <strong>InsightEmb</strong>, a cross-domain contrastive framework for action-oriented retrieval geometry, trained <em>entirely on publicly available math reasoning data</em>.</li>
+            <li><strong>Evidence.</strong> Across dynamic (ALFWorld, WebShop, ScienceWorld) and static (SRA-Bench) evaluations, InsightEmb improves over the base embedder with fewer steps; analyses confirm the gains come from action-intended retrieval.</li>
+          </ul>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-chip"><div class="stat-num">+72%</div><div class="stat-label">relative on WebShop Bundle vs Base</div></div>
+          <div class="stat-chip"><div class="stat-num">+8.90</div><div class="stat-label">R@10 gain on SRA-Bench</div></div>
+          <div class="stat-chip"><div class="stat-num">math-only</div><div class="stat-label">training data source</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ METHOD ============================ -->
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            Our key observation is that the <em>situation-to-insight</em> matching problem is <strong>not domain-specific</strong>.
+            A math query (matching "P(at least one red)" to complementary counting, with no lexical overlap) and an embodied task
+            (first resolving the <em>locate-object</em> bottleneck before heating or placement insights apply) both require inferring the
+            <strong>latent bottleneck</strong> of a concrete situation and retrieving the abstract rule that enables the next effective step.
+            InsightEmb exploits this shared structure with a two-stage contrastive curriculum.
+          </p>
+        </div>
+
+        <div class="columns is-centered">
+          <div class="column is-5">
+            <div class="method-stage has-text-justified">
+              <span class="stage-chip">Stage 1</span>
+              <h3 class="title is-5">Situation-to-Insight Matching</h3>
+              <p>
+                Bridges the <strong>abstraction gap</strong> by mapping math problems and (partial) chain-of-thought
+                trajectories to their relevant heuristic rules, so the model learns to connect a concrete
+                situation to the abstract rule that resolves its current bottleneck.
+              </p>
+            </div>
+          </div>
+          <div class="column is-5">
+            <div class="method-stage has-text-justified">
+              <span class="stage-chip">Stage 2</span>
+              <h3 class="title is-5">Situation-to-Experience Matching</h3>
+              <p>
+                Teaches <strong>structural similarity recognition</strong> between reasoning trajectories,
+                reinforcing the model's ability to identify when two different-looking situations require
+                the same underlying strategy.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content has-text-centered" style="max-width: 62rem; margin: 1.5rem auto 0 auto;">
+          <p>
+            At inference time the trained model retrieves insights for LLM agents in
+            <strong>ALFWorld</strong>, <strong>WebShop</strong>, and <strong>ScienceWorld</strong>,
+            with <strong>SRA-Bench</strong> as a static skill-retrieval diagnostic.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MAIN RESULTS ============================ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Dynamic Agent Evaluation</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            InsightEmb is trained <em>only</em> on math reasoning data, so every gain below is entirely from
+            <strong>cross-domain transfer</strong>. It outperforms the base embedder on all three environments under both
+            insight corpora (<span style="font-variant: small-caps;">Bundle</span> and
+            <span style="font-variant: small-caps;">Atomic</span>), with top-1 dynamic retrieval and a Qwen3-8B agent.
+          </p>
+        </div>
+
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th class="rowhead">Insight</th>
+              <th class="rowhead">Embedding</th>
+              <th>ALFWorld</th>
+              <th>WebShop</th>
+              <th>ScienceWorld</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rowhead">{} (no insight)</td>
+              <td class="rowhead">&mdash;</td>
+              <td>52.86</td><td>31.03</td><td>2.40</td>
+            </tr>
+            <tr>
+              <td class="rowhead">Bundle</td><td class="rowhead">Base</td>
+              <td>54.29</td><td>18.42</td><td>7.40</td>
+            </tr>
+            <tr>
+              <td class="rowhead">Bundle</td><td class="rowhead">InsightEmb</td>
+              <td class="best">60.71</td><td class="best">31.74</td><td class="best">8.00</td>
+            </tr>
+            <tr>
+              <td class="rowhead">Atomic</td><td class="rowhead">Base</td>
+              <td>55.00</td><td>28.25</td><td>7.40</td>
+            </tr>
+            <tr>
+              <td class="rowhead">Atomic</td><td class="rowhead">InsightEmb</td>
+              <td class="best">59.29</td><td class="best">32.05</td><td class="best">10.20</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="is-size-7" style="margin-top: 0.75rem; color: var(--muted);">
+          Test success rate (%) for ALFWorld / ScienceWorld and average task score (%) for WebShop.
+        </p>
+
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 1.5rem auto 0 auto;">
+          <p>
+            On WebShop, a progress-blind retriever can be <em>worse than no retrieval at all</em>
+            (Base <span style="font-variant: small-caps;">Bundle</span> 18.42% vs. 31.03% no-retrieval): it surfaces
+            premature or topically-related but procedurally irrelevant insights from a largely unhelpful pool.
+            InsightEmb filters such insights, turning a net-harmful retrieval setting into a net-useful one (31.74%).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SCALING ============================ -->
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Scaling vs. Reasoning-Oriented Retrievers</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            Reasoning-oriented retrievers are trained for <em>static</em> query&ndash;document matching, whereas agentic insight
+            retrieval needs <em>dynamic action-intent</em> matching against an evolving state. Across retrieval budgets
+            <em>k</em> &isin; {1, 3, 5}, InsightEmb (solid blue) surpasses ReasonIR and Llama-NV-Reasoning on both ALFWorld and WebShop.
+            The dashed curve is the <em>no half-traj</em> ablation, which removes partial-trajectory queries from Stage&nbsp;1.
+          </p>
+        </div>
+        <div class="paper-figure has-text-centered">
+          <img src="./static/images/reasoning_baselines_corpora_average.png" alt="Top-k scaling vs reasoning-oriented retrievers on ALFWorld and WebShop">
+          <p class="figure-caption">
+            Top-<em>k</em> scaling (corpus-averaged). <strong>Left:</strong> ALFWorld success rate. <strong>Right:</strong> WebShop average task score.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SRA-BENCH ============================ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Static Skill Retrieval (SRA-Bench)</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            On static task-to-skill matching, InsightEmb improves over the base embedder at every cutoff, with small
+            gains at R@1 and substantially larger gains at higher cutoffs (+8.90 R@10).
+          </p>
+        </div>
+
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th class="rowhead">Embedding</th>
+              <th>R@1</th><th>R@3</th><th>R@5</th><th>R@10</th>
+              <th>N@1</th><th>N@10</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rowhead">Base</td>
+              <td>30.33</td><td>40.84</td><td>46.40</td><td>54.13</td>
+              <td>33.82</td><td>42.64</td>
+            </tr>
+            <tr>
+              <td class="rowhead">InsightEmb</td>
+              <td class="best">31.37</td><td class="best">46.39</td><td class="best">54.25</td><td class="best">63.03</td>
+              <td class="best">36.29</td><td class="best">48.42</td>
+            </tr>
+            <tr>
+              <td class="rowhead">&Delta;</td>
+              <td>+1.04</td><td>+5.55</td><td>+7.85</td><td>+8.90</td>
+              <td>+2.47</td><td>+5.78</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="is-size-7" style="margin-top: 0.75rem; color: var(--muted);">
+          Macro-average recall (R@k) and nDCG (N@k) across six task families. N@5/N@7 omitted for brevity.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUALITATIVE ============================ -->
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Qualitative Example</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            WebShop task: find a button-tufted, mid-century dining set with solid wood, a light-grey variant,
+            and a price below $250. The key bottleneck is not general product relevance. It is executing the complete
+            search-to-purchase sequence without entering a refinement loop. The Base-side insight below is an illustrative
+            reconstruction of the progress-blind guidance implied by the observed 50-step behavior, rather than a verbatim quotation.
+          </p>
+        </div>
+
+        <div class="columns is-centered">
+          <div class="column is-6">
+            <div class="qual-card qual-bad has-text-justified">
+              <span class="qual-tag">Base Model</span>
+              <p style="margin-top:0.5rem;"><em>Representative Base-style insight: "Exhaustive Search Refinement: if the current results do not satisfy every constraint, keep refining the query and browsing additional result pages until an exact match appears."</em></p>
+              <p>Search &rarr; back to search &rarr; re-search &rarr; paginate &rarr; back to search &rarr; repeat.</p>
+              <p>The insight emphasizes continued refinement but provides no stopping rule, commitment criterion, or recovery action. The agent therefore remains in a search-refine-next-back loop and never commits to a product.</p>
+              <p><strong>&rarr; Lost after 50 steps, score 0.000</strong></p>
+            </div>
+          </div>
+          <div class="column is-6">
+            <div class="qual-card qual-good has-text-justified">
+              <span class="qual-tag">InsightEmb</span>
+              <p style="margin-top:0.5rem;"><em>"Precision-First Search: include all critical attributes, including type, color, size, and price limit, in the initial query."</em></p>
+              <p>Comprehensive search &rarr; click product &rarr; select <strong>light grey</strong> &rarr; buy now.</p>
+              <p><strong>&rarr; Won in 4 steps, score 1.000</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ROBUSTNESS / CONCLUSION ============================ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Robustness &amp; Takeaway</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto;">
+          <p>
+            The gains are consistent across environment, action model (Qwen3-8B and GPT-5.2), insight source
+            (DeepSeek-R1, GPT-5.2, prebuilt skills), corpus granularity, and retrieval budget. InsightEmb also exceeds an
+            ALFWorld-trained <em>in-domain</em> retriever despite using no ALFWorld data, and transfer is bidirectional:
+            an ALFWorld-trained model improves math insight retrieval too.
+          </p>
+          <p>
+            Together, these results support a simple design claim: <strong>math heuristic retrieval and agentic insight
+            retrieval share the same progress-oriented matching structure</strong>, so a model can learn it from public
+            reasoning data without expensive environment-specific supervision.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CITATION ============================ -->
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Citation</h2>
+        <pre class="bibtex">@article{chung2026insightemb,
+  title     = {InsightEmb: Learning Action-Intent Embeddings for Agentic Insight Retrieval},
+  author    = {Chung, Tsz Ting and Li, Jiangnan and Zhou, Jie and Yu, Mo},
+  journal   = {arXiv preprint},
+  year      = {2026}
+}</pre>
+      </div>
+    </div>
   </div>
 </section>
 
 
-
 <footer class="footer">
   <div class="container">
-    <!-- <div class="content has-text-centered">
-      <a class="icon-link"
-         href="./static/videos/nerfies_paper.pdf">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div> -->
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content">

@@ -2,53 +2,100 @@
 <html>
 <head>
   <style>
-    .link-block {
-      display: inline-block;
+    :root {
+      --accent: #2a6f97;
+      --accent-2: #468faf;
+      --ink: #1c2b33;
+      --muted: #5b6b73;
+      --card-border: #e4e9ec;
+      --soft-bg: #f4f7f9;
+    }
+    body { color: var(--ink); }
+    .link-block { display: inline-block; }
+    .badge { height: 28px; width: auto; cursor: pointer; transition: transform 0.2s ease; }
+    .badge:hover { transform: scale(1.06); }
+
+    .hero.pub-hero {
+      background: linear-gradient(135deg, #eef4f8 0%, #f7fafc 55%, #eef2f5 100%);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .publication-title {
+      background: linear-gradient(90deg, #14496b, #2a6f97 60%, #468faf);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .pub-venue-tag {
+      display: inline-block; margin-top: 0.4rem; padding: 0.25rem 0.9rem; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 0.85rem; letter-spacing: 0.4px;
     }
 
-    .badge {
-      height: 28px; /* Increase height */
-      width: auto; /* Maintain aspect ratio */
-      cursor: pointer;
-      transition: transform 0.2s ease;
+    .teaser-figure, .paper-figure {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 1rem; box-shadow: 0 6px 24px rgba(20,60,90,0.08);
+    }
+    .teaser-figure img, .paper-figure img { border-radius: 8px; display: block; margin: 0 auto; max-width: 100%; }
+    .figure-caption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+
+    .section .title.is-3 { position: relative; display: inline-block; }
+    .section .title.is-3::after {
+      content: ""; display: block; width: 56px; height: 3px; margin: 0.4rem auto 0;
+      border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
-    .badge:hover {
-      transform: scale(1.05); /* Optional: small hover effect */
+    .highlight-card {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 1.25rem 1.5rem; height: 100%; box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .highlight-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20,60,90,0.10); }
+    .stage-chip {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--accent); background: rgba(42,111,151,0.10);
+      border-radius: 999px; padding: 0.15rem 0.65rem; margin-bottom: 0.5rem;
+    }
+
+    .results-table {
+      margin: 0 auto; border-collapse: collapse; font-size: 1.0rem;
+      box-shadow: 0 2px 10px rgba(20,60,90,0.06); border-radius: 8px; overflow: hidden;
+    }
+    .results-table th, .results-table td { padding: 0.45rem 1.0rem; text-align: center; border-bottom: 1px solid #e6ecef; }
+    .results-table thead th { background: var(--accent); color: #fff; border-bottom: none; font-weight: 600; }
+    .results-table tbody tr:nth-child(even) { background: #f3f7f9; }
+    .results-table td.best { font-weight: 700; color: #14496b; }
+    .results-table td.rowhead, .results-table th.rowhead { text-align: left; font-weight: 600; }
+    .results-table .good { color: #1a7f37; font-weight: 700; }
+    .results-table .bad { color: #b3261e; font-weight: 700; }
+
+    .contrib-list { text-align: left; max-width: 62rem; margin: 0 auto; }
+    .contrib-list li { margin-bottom: 0.7rem; }
+
+    pre.bibtex {
+      background: #0f2733; color: #d7e6ee; border-radius: 10px; padding: 1.1rem 1.35rem;
+      text-align: left; font-size: 0.86rem; overflow-x: auto; max-width: 46rem; margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(15,39,51,0.25);
+    }
+
+    .stat-strip { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem; }
+    .stat-chip {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 0.8rem 1.2rem; min-width: 140px; box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+    }
+    .stat-chip .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+    .stat-chip .stat-label { font-size: 0.8rem; color: var(--muted); }
   </style>
   <meta charset="utf-8">
-  <meta name="description"
-        content="Selection-p: Self-Supervised Task-Agnostic Prompt Compression for Faithfulness and Transferability">
-  <!--<meta name="keywords" content="Tri-HE, large vision-language models, hallucination, object hallucination, relation hallucination, hallucination detection, hallucination mitigation, AIGC">-->
+  <meta name="description" content="Selection-p: Self-Supervised Task-Agnostic Prompt Compression for Faithfulness and Transferability">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Selection-p: Self-Supervised Task-Agnostic Prompt Compression for Faithfulness and Transferability</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>-->
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="../../images/favicon.png">
+  <link rel="icon" href="../../images/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/progressive-image.js/dist/progressive-image.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -57,53 +104,29 @@
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
 
-  <!-- Vendor Stylesheets -->
-  <!--=================js==========================-->
-  <link rel="stylesheet" href="./static/css/tab_gallery.css">
-  <link rel="stylesheet" href="./static/css/juxtapose.css">
-  <link rel="stylesheet" href="./static/css/image_card_fader.css">
-  <link rel="stylesheet" href="./static/css/image_card_slider.css">
 </head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
     <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </a>
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="https://ttchungc.github.io/">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
+      <span class="icon"><i class="fas fa-home"></i></span>
       </a>
       <div class="navbar-item has-dropdown is-hoverable">
-        <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">
-            Selection-<i>p</i> &nbsp;(ICL compression)
-          </a>
+        <a class="navbar-link">Selection-<i>p</i> &nbsp;(ICL compression)</a>
         <div class="navbar-dropdown">
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">
-            InsightEmb (Agentic Retrieval)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">
-            Manyshot CoT (Understanding on ICL and CoT)
-          </a>
-          <a class="navbar-item" href="https://gorov.github.io/prelude/">
-            PRELUDE (Measuring Fluid Intelligence)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/divlogiceval/">
-            DivLogicEval (Logic Reasoning of LLMs)
-          </a>
-          <a class="navbar-item" href="https://physico-benchmark.github.io/">
-            PhysiCo (Stochastic Parrot phenomenon in LLMs)
-          </a>
-          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">
-            Tri-HE (MLLM hallucination)
-          </a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">InsightEmb (Agentic Retrieval)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">Manyshot CoT (Understanding on ICL and CoT)</a>
+          <a class="navbar-item" href="https://gorov.github.io/prelude/">PRELUDE (Measuring Fluid Intelligence)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/divlogiceval/">DivLogicEval (Logic Reasoning of LLMs)</a>
+          <a class="navbar-item" href="https://physico-benchmark.github.io/">PhysiCo (Stochastic Parrot phenomenon in LLMs)</a>
+          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">Tri-HE (MLLM hallucination)</a>
         </div>
       </div>
     </div>
@@ -111,82 +134,44 @@
 </nav>
 
 
-<section class="hero">
+<section class="hero pub-hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <h1 class="title is-2 publication-title">Selection-<i>p</i>: Self-Supervised Task-Agnostic Prompt Compression for Faithfulness and Transferability</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://nealcly.github.io/">Leyang Cui</a><sup>2</sup>,
-            <span class="author-block">
-              <a href="https://lemaoliu.github.io/">Lemao Liu</a><sup>2</sup>,
-            <span class="author-block">
-              <a href="https://timhuang1.github.io/">Xinting Huang</a><sup>2</sup>,
-            <span class="author-block">
-              <a href="https://shumingshi.github.io/">Shuming Shi</a><sup>2</sup>,</span>
-              </span>
-            <span class="author-block">
-              <a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1</sup>
-            </span>
+            <span class="author-block"><a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://nealcly.github.io/">Leyang Cui</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://lemaoliu.github.io/">Lemao Liu</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://timhuang1.github.io/">Xinting Huang</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://shumingshi.github.io/">Shuming Shi</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1</sup></span>
           </div>
-
           <div class="is-size-5 publication-authors">
             <sup>1</sup><span class="author-block">The Hong Kong University of Science and Technology</span><br>
             <sup>2</sup><span class="author-block">Tencent AI Lab</span>
           </div>
+          <div><span class="pub-venue-tag">arXiv</span></div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- PDF Link. 
-              <span class="link-block">
-                <a href="./static/images/Tri-HE.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>-->
-              <!-- Arxiv Link. -->
-              <!-- <span class="link-block">
-                <a href="https://arxiv.org/pdf/2410.11786"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span> -->
-              <!-- Code Link. -->
-              <!-- <span class="link-block">
-                <a href="https://github.com/TTChungC/Selection-p"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span> -->
               <span class="link-block">
                 <a target="_blank" href="https://arxiv.org/pdf/2410.11786"
-                  ><img
-                    class="badge"
-                    src="https://img.shields.io/badge/Paper-PDF-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /><img
-                /></a>
+                  ><img class="badge" src="https://img.shields.io/badge/Paper-arXiv-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /></a>
               </span>&nbsp;
-              <!-- * Dataset -->
               <span class="link-block">
-                <a
-                  target="_blank"
-                  href="https://github.com/TTChungC/Selection-p"
-                  ><img class="badge" src="https://img.shields.io/badge/GitHub-Code-gray?labelColor=lightgray&amp;logo=github&amp;logoColor=gray&amp"><img
-                /></a>
+                <a target="_blank" href="https://github.com/TTChungC/Selection-p"
+                  ><img class="badge" src="https://img.shields.io/badge/Code-GitHub-black?&labelColor=lightgray&logo=github&logoColor=white" /></a>
               </span>
             </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-chip"><div class="stat-num">10&times;</div><div class="stat-label">compression rate</div></div>
+            <div class="stat-chip"><div class="stat-num">&minus;0.8%</div><div class="stat-label">accuracy drop</div></div>
+            <div class="stat-chip"><div class="stat-num">5.3&times;</div><div class="stat-label">inference speedup</div></div>
+            <div class="stat-chip"><div class="stat-num">9</div><div class="stat-label">classification tasks</div></div>
           </div>
         </div>
       </div>
@@ -194,88 +179,129 @@
   </div>
 </section>
 
-<section class="hero teaser">
+<section class="section">
   <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="teaser">
-        <img style='border:2px solid #000000' width="700" class="center" src="./static/images/compression.png">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="teaser-figure">
+          <img src="./static/images/compression.png" alt="Compression result on Subj task">
+          <p class="figure-caption has-text-centered">Compression by Selection-<i>p</i> on the Subj in-context learning demonstration under a 10&times; compression rate.</p>
+        </div>
       </div>
-      <h2 style="font-size:17px;" class="subtitle has-text-centered">
-        <br>
-        Compression result by Selection-<i>p</i> the in-context learning demonstration on the Subj task under a 10x compression rate.
-      </h2>
     </div>
   </div>
 </section>
 
-<section class="section" style="background-color: #f1f1f1;">
+<section class="section" style="background-color: var(--soft-bg);">
   <div class="container is-max-desktop">
-    <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Large Language Models (LLMs) have demonstrated impressive capabilities in a wide range of natural language processing tasks when leveraging in-context learning. To mitigate the additional computational and financial costs associated with in-context learning, several prompt compression methods have been proposed to compress the in-context learning prompts. Despite their success, these methods face challenges with transferability due to model-specific compression, or rely on external training data, such as GPT-4. In this paper, we investigate the ability of LLMs to develop a unified compression method that discretizes uninformative tokens, utilizing a self-supervised pre-training technique. By introducing a small number of parameters during the continual pre-training, the proposed Selection-<i>p</i> produces a probability for each input token, indicating whether to preserve or discard it. Experiments show Selection-<i>p</i> achieves state-of-the-art performance across numerous classification tasks, achieving compression rates of up to 10 times while experiencing only a marginal 0.8% decrease in performance. Moreover, it exhibits superior transferability to different models compared to prior work. Additionally, we further analyze how Selection-<i>p</i> helps maintain performance on in-context learning with long contexts.
+            Large Language Models (LLMs) have demonstrated impressive capabilities across a wide range of natural language processing tasks when leveraging in-context learning. To mitigate the additional computational and financial costs of in-context learning, several prompt compression methods have been proposed.
+            Despite their success, these methods face challenges with <strong>transferability</strong> due to model-specific compression, or rely on external training data such as GPT-4.
+            We investigate whether LLMs can develop a <strong>unified</strong> compression method that discretizes uninformative tokens, using a self-supervised pre-training technique.
+            By introducing a small number of parameters during continual pre-training, Selection-<i>p</i> produces a probability for each input token indicating whether to preserve or discard it.
+            Experiments show Selection-<i>p</i> achieves state-of-the-art performance across numerous classification tasks, reaching compression rates of up to 10&times; with only a marginal 0.8% drop in performance, and exhibits superior transferability to different models compared to prior work.
           </p>
         </div>
       </div>
     </div>
-    <!--/ Abstract. -->
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2">Selection-<i>p</i></h2>
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Selection-<i>p</i>?</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            Existing discrete compression methods either require multi-round iterative decoding (LLMLingua) or are distilled
+            from a specific model such as GPT-4 (LLMLingua-2), which hurts transferability and demands costly external data.
+            Selection-<i>p</i> is self-supervised, task-agnostic, and works in a single forward pass.
+          </p>
+        </div>
+        <table class="results-table">
+          <thead>
+            <tr><th class="rowhead">Method</th><th>Transferable</th><th>Single Run</th><th>No External Data</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rowhead">AutoCompressor</td><td class="bad">&#10007;</td><td class="good">&#10003;</td><td class="good">&#10003;</td></tr>
+            <tr><td class="rowhead">LLMLingua</td><td class="good">&#10003;</td><td class="bad">&#10007;</td><td class="good">&#10003;</td></tr>
+            <tr><td class="rowhead">LLMLingua-2</td><td class="good">&#10003;</td><td class="good">&#10003;</td><td class="bad">&#10007;</td></tr>
+            <tr><td class="rowhead best">Selection-<i>p</i></td><td class="good">&#10003;</td><td class="good">&#10003;</td><td class="good">&#10003;</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <div class="teaser">
-      <center>
-        <img src="./static/images/model.png" width="45%">
-      </center>
-    </div>
-    <br/>
-    <h2 style="font-size:17px;" class="subtitle has-text-centered">
-      <b>Illustration with the training process.</b>  Areas in orange are learnable parameters. For the input context [x<sub>1</sub>, x<sub>2</sub>, . . . , x<sub>n-1</sub>], inference without parameters update is performed first to create the attention mask <span class="lower-overline"><i>p</i></span>. These subsequently form the model input for LoRA training and updating the parameters of the additional linear layer.
-    </h2>
   </div>
 </section>
 
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            For an input context <i>[x<sub>1</sub>, x<sub>2</sub>, &hellip;, x<sub>n-1</sub>]</i>, a frozen LLM first performs
+            inference without parameter updates to create an attention mask <span style="text-decoration: overline;"><i>p</i></span>.
+            These form the model input for LoRA training of a small additional linear layer, which outputs a keep/discard
+            probability per token. Only the small added parameters are learned; the base model stays frozen.
+          </p>
+        </div>
+        <div class="paper-figure" style="max-width: 34rem; margin: 0 auto;">
+          <img src="./static/images/selectionp.png" alt="Selection-p training process">
+          <p class="figure-caption has-text-centered">The Selection-<i>p</i> training process. Areas in orange are learnable parameters; the base LLM is frozen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="section" id="BibTeX" style="background-color: #f1f1f1;">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{chung2024selection,
-  title={Selection-p: Self-Supervised Task-Agnostic Prompt Compression for Faithfulness and Transferability},
-  author={Chung, Tsz Ting and Cui, Leyang and Liu, Lemao and Huang, Xinting and Shi, Shuming and Yeung, Dit-Yan},
-  journal={arXiv preprint arXiv:2410.11786},
-  year={2024}
-}</code></pre>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Contributions</h2>
+        <div class="content">
+          <ul class="contrib-list">
+            <li>Selection-<i>p</i> achieves only a <strong>0.8% performance drop at 10&times; compression</strong> across nine traditional classification tasks, surpassing existing compression models, with a <strong>5.3&times; inference speedup</strong> under in-context learning.</li>
+            <li>It demonstrates <strong>great transferability</strong>, outperforming prior work on hard compression for both open-source and closed-source models.</li>
+            <li>We analyze how Selection-<i>p</i> helps in <strong>long-context in-context learning</strong>, offering a potential answer to long-context performance degradation in ICL.</li>
+            <li>We connect in-domain prior work and compare against state-of-the-art compression models, providing a complete picture.</li>
+          </ul>
+        </div>
+        <div class="paper-figure" style="margin-top: 1.5rem;">
+          <img src="./static/images/bar_chart.png" alt="Performance across tasks">
+          <p class="figure-caption has-text-centered">Selection-<i>p</i> maintains performance under aggressive compression across classification tasks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop content has-text-centered">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre class="bibtex">@article{chung2024selection,
+  title     = {Selection-p: Self-Supervised Task-Agnostic Prompt Compression for Faithfulness and Transferability},
+  author    = {Chung, Tsz Ting and Cui, Leyang and Liu, Lemao and Huang, Xinting and Shi, Shuming and Yeung, Dit-Yan},
+  journal   = {arXiv preprint arXiv:2410.11786},
+  year      = {2024}
+}</pre>
   </div>
 </section>
 
 
 <footer class="footer">
   <div class="container">
-    <!-- <div class="content has-text-centered">
-      <a class="icon-link"
-         href="./static/videos/nerfies_paper.pdf">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div> -->
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content">
-          <p>
-            <center>The website template was adapted from <a href="https://nerfies.github.io/">Nerfies</a>. We thank the authors for sharing the templates.
-            </center>
-          </p>
+          <p><center>The website template was adapted from <a href="https://nerfies.github.io/">Nerfies</a>. We thank the authors for sharing the templates.</center></p>
         </div>
       </div>
     </div>

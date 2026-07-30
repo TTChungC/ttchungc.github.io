@@ -2,53 +2,104 @@
 <html>
 <head>
   <style>
-    .link-block {
-      display: inline-block;
+    :root {
+      --accent: #2a6f97;
+      --accent-2: #468faf;
+      --ink: #1c2b33;
+      --muted: #5b6b73;
+      --card-border: #e4e9ec;
+      --soft-bg: #f4f7f9;
+    }
+    body { color: var(--ink); }
+    .link-block { display: inline-block; }
+    .badge { height: 28px; width: auto; cursor: pointer; transition: transform 0.2s ease; }
+    .badge:hover { transform: scale(1.06); }
+
+    .hero.pub-hero {
+      background: linear-gradient(135deg, #eef4f8 0%, #f7fafc 55%, #eef2f5 100%);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .publication-title {
+      background: linear-gradient(90deg, #14496b, #2a6f97 60%, #468faf);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .pub-venue-tag {
+      display: inline-block; margin-top: 0.4rem; padding: 0.25rem 0.9rem; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 0.85rem; letter-spacing: 0.4px;
     }
 
-    .badge {
-      height: 28px; /* Increase height */
-      width: auto; /* Maintain aspect ratio */
-      cursor: pointer;
-      transition: transform 0.2s ease;
+    .teaser-figure, .paper-figure {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 1rem; box-shadow: 0 6px 24px rgba(20,60,90,0.08);
+    }
+    .teaser-figure img, .paper-figure img { border-radius: 8px; display: block; margin: 0 auto; max-width: 100%; }
+    .figure-caption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+
+    .section .title.is-3 { position: relative; display: inline-block; }
+    .section .title.is-3::after {
+      content: ""; display: block; width: 56px; height: 3px; margin: 0.4rem auto 0;
+      border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
-    .badge:hover {
-      transform: scale(1.05); /* Optional: small hover effect */
+    .highlight-card {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 1.25rem 1.5rem; height: 100%; box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .highlight-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20,60,90,0.10); }
+    .stage-chip {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--accent); background: rgba(42,111,151,0.10);
+      border-radius: 999px; padding: 0.15rem 0.65rem; margin-bottom: 0.5rem;
+    }
+
+    .tldr-box {
+      background: linear-gradient(135deg, #14496b, #2a6f97); color: #f2f7fa;
+      border-radius: 12px; padding: 1.5rem 1.75rem; box-shadow: 0 8px 24px rgba(20,73,107,0.25);
+    }
+    .tldr-box strong { color: #cfe8f7; }
+
+    .results-table {
+      margin: 0 auto; border-collapse: collapse; font-size: 0.98rem;
+      box-shadow: 0 2px 10px rgba(20,60,90,0.06); border-radius: 8px; overflow: hidden;
+    }
+    .results-table th, .results-table td { padding: 0.45rem 0.85rem; text-align: center; border-bottom: 1px solid #e6ecef; }
+    .results-table thead th { background: var(--accent); color: #fff; border-bottom: none; font-weight: 600; }
+    .results-table tbody tr:nth-child(even) { background: #f3f7f9; }
+    .results-table td.best { font-weight: 700; color: #14496b; }
+    .results-table td.rowhead, .results-table th.rowhead { text-align: left; font-weight: 600; }
+
+    .contrib-list { text-align: left; max-width: 62rem; margin: 0 auto; }
+    .contrib-list li { margin-bottom: 0.7rem; }
+
+    pre.bibtex {
+      background: #0f2733; color: #d7e6ee; border-radius: 10px; padding: 1.1rem 1.35rem;
+      text-align: left; font-size: 0.86rem; overflow-x: auto; max-width: 46rem; margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(15,39,51,0.25);
+    }
+
+    .stat-strip { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem; }
+    .stat-chip {
+      background: #fff; border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 0.8rem 1.2rem; min-width: 150px; box-shadow: 0 2px 8px rgba(20,60,90,0.05);
+    }
+    .stat-chip .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+    .stat-chip .stat-label { font-size: 0.8rem; color: var(--muted); }
   </style>
   <meta charset="utf-8">
-  <meta name="description"
-        content="Many-Shot CoT-ICL: Making In-Context Learning Truly Learng">
-  <!--<meta name="keywords" content="Tri-HE, large vision-language models, hallucination, object hallucination, relation hallucination, hallucination detection, hallucination mitigation, AIGC">-->
+  <meta name="description" content="Many-Shot CoT-ICL: Making In-Context Learning Truly Learn">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Many-Shot CoT-ICL: Making In-Context Learning Truly Learng</title>
+  <title>Many-Shot CoT-ICL: Making In-Context Learning Truly Learn</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>-->
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="../../images/favicon.png">
+  <link rel="icon" href="../../images/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/progressive-image.js/dist/progressive-image.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -57,53 +108,29 @@
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
 
-  <!-- Vendor Stylesheets -->
-  <!--=================js==========================-->
-  <link rel="stylesheet" href="./static/css/tab_gallery.css">
-  <link rel="stylesheet" href="./static/css/juxtapose.css">
-  <link rel="stylesheet" href="./static/css/image_card_fader.css">
-  <link rel="stylesheet" href="./static/css/image_card_slider.css">
 </head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
     <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </a>
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
       <a class="navbar-item" href="https://ttchungc.github.io/">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
+      <span class="icon"><i class="fas fa-home"></i></span>
       </a>
       <div class="navbar-item has-dropdown is-hoverable">
-        <a class="navbar-item" href="https://ttchungc.github.io/projects/manyshot-cot/">
-          Manyshot CoT (Understanding on CoT-ICL)
-        </a>
+        <a class="navbar-link">Manyshot CoT (Understanding on CoT-ICL)</a>
         <div class="navbar-dropdown">
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">
-            InsightEmb (Agentic Retrieval)
-          </a>
-          <a class="navbar-item" href="https://gorov.github.io/prelude/">
-            PRELUDE (Measuring Fluid Intelligence)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/divlogiceval/">
-            DivLogicEval (Logic Reasoning of LLMs)
-          </a>
-          <a class="navbar-item" href="https://physico-benchmark.github.io/">
-            PhysiCo (Stochastic Parrot phenomenon in LLMs)
-          </a>
-          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">
-            Tri-HE (MLLM hallucination)
-          </a>
-          <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">
-            Selection-<i>p</i> &nbsp;(ICL compression)
-          </a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/insightemb/">InsightEmb (Agentic Retrieval)</a>
+          <a class="navbar-item" href="https://gorov.github.io/prelude/">PRELUDE (Measuring Fluid Intelligence)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/divlogiceval/">DivLogicEval (Logic Reasoning of LLMs)</a>
+          <a class="navbar-item" href="https://physico-benchmark.github.io/">PhysiCo (Stochastic Parrot phenomenon in LLMs)</a>
+          <a class="navbar-item" href="https://kaichen1998.github.io/projects/tri-he/">Tri-HE (MLLM hallucination)</a>
+          <a class="navbar-item" href="https://ttchungc.github.io/projects/selection-p/">Selection-<i>p</i> &nbsp;(ICL compression)</a>
         </div>
       </div>
     </div>
@@ -111,79 +138,35 @@
 </nav>
 
 
-<section class="hero">
+<section class="hero pub-hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-2 publication-title">Many-Shot CoT-ICL: Making In-Context Learning Truly Learng</h1>
+          <h1 class="title is-2 publication-title">Many-Shot CoT-ICL: Making In-Context Learning Truly Learn</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://lemaoliu.github.io/">Lemao Liu</a><sup>2</sup>,
-            <span class="author-block">
-              <a href="https://sites.google.com/site/moyunlp/">Mo Yu</a><sup>3</sup>,</span>
-              </span>
-            <span class="author-block">
-              <a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1</sup>
-            </span>
+            <span class="author-block"><a href="https://ttchungc.github.io/">Tsz Ting Chung</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://lemaoliu.github.io/">Lemao Liu</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://sites.google.com/site/moyunlp/">Mo Yu</a><sup>3</sup>,</span>
+            <span class="author-block"><a href="https://sites.google.com/view/dyyeung/home">Dit-Yan Yeung</a><sup>1</sup></span>
           </div>
-
           <div class="is-size-5 publication-authors">
             <sup>1</sup><span class="author-block">The Hong Kong University of Science and Technology</span><br>
-            <sup>2</sup><span class="author-block">Fudan University</span> &nbsp
-            <sup>3</sup><span class="author-block">WeChat AI</span>
+            <sup>2</sup><span class="author-block">Fudan University</span> &nbsp;
+            <sup>3</sup><span class="author-block">WeChat AI, Tencent</span>
           </div>
+          <div><span class="pub-venue-tag">ICML</span></div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- PDF Link. 
-              <span class="link-block">
-                <a href="./static/images/Tri-HE.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>-->
-              <!-- Arxiv Link. -->
-              <!-- <span class="link-block">
-                <a 
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span> -->
-              <!-- Code Link. -->
-              <!-- <span class="link-block">
-                <a 
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span> -->
-                      <!-- * Paper -->
               <span class="link-block">
                 <a target="_blank" href="https://arxiv.org/pdf/2605.13511"
-                  ><img
-                    class="badge"
-                    src="https://img.shields.io/badge/Paper-PDF-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /><img
-                /></a>
+                  ><img class="badge" src="https://img.shields.io/badge/Paper-arXiv-red?&labelColor=lightgray&logo=arxiv&logoColor=brown" /></a>
               </span>&nbsp;
               <span class="link-block">
-                <a
-                  target="_blank"
-                  href="https://github.com/TTChungC/Manyshot-CoT-ICL/tree/main"
-                  ><img class="badge" src="https://img.shields.io/badge/GitHub-Code-gray?labelColor=lightgray&amp;logo=github&amp;logoColor=gray&amp"><img
-                /></a>
+                <a target="_blank" href="https://arxiv.org/abs/2605.13511"
+                  ><img class="badge" src="https://img.shields.io/badge/Page-arXiv-b31b1b?&labelColor=lightgray&logo=arxiv&logoColor=white" /></a>
               </span>
-
             </div>
           </div>
         </div>
@@ -192,59 +175,202 @@
   </div>
 </section>
 
-<!--
-<section class="hero teaser">
+<section class="section">
   <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="teaser">
-        <img style='border:2px solid #000000' width="700" class="center" src="./static/images/compression.png">
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <div class="teaser-figure">
+          <img src="./static/images/main.png" alt="Reframing CoT-ICL as in-context test-time learning">
+          <p class="figure-caption has-text-centered">Reframing many-shot CoT-ICL as <strong>in-context test-time learning</strong> rather than scaled pattern matching.</p>
+        </div>
       </div>
-      <h2 style="font-size:17px;" class="subtitle has-text-centered">
-        <br>
-        Compression result by Selection-<i>p</i> on Subj task in-context learning demonstration under 10x compression rate.
-      </h2>
     </div>
   </div>
 </section>
--->
 
-<section class="section" style="background-color: #f1f1f1;">
+<section class="section" style="background-color: var(--soft-bg);">
   <div class="container is-max-desktop">
-    <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            In-context learning (ICL) adapts large language models (LLMs) to new tasks by conditioning on demonstrations in the prompt without parameter updates. With long-context models, many-shot ICL can use dozens to hundreds of examples and achieve performance comparable to fine-tuning, yet current understanding of its scaling behavior is largely derived from non-reasoning tasks. We study many-shot chain-of-thought in-context learning (CoT-ICL) for reasoning and show that standard many-shot rules do not transfer. Across non-reasoning and reasoning-oriented LLMs and across non-reasoning and reasoning tasks, we find: (i) a setting-dependent scaling effect, where increasing the number of CoT demonstrations is unstable for non-reasoning LLMs and benefits mainly reasoning-oriented LLMs; (ii) similarity-based retrieval helps on non-reasoning tasks but fails on reasoning, since semantic similarity poorly predicts procedural (i.e., CoT) compatibility; and (iii) an order-scaling effect, where performance variance grows with more CoT demonstrations. We interpret these behaviors by viewing many-shot CoT-ICL as in-context test-time learning rather than scaled pattern matching, and suggests two principles: (i) demonstrations should be easy for the target model to understand, and (ii) they should be ordered to support a smooth conceptual progression. Guided by the principle, we propose Curvilinear Demonstration Selection (CDS), a simple ordering method that yields an average 3.81% gain across math and narrative reasoning tasks. Overall, our results reframe the long context window from a retrieval buffer into a structured curriculum for in-context test-time learning.
+            While many-shot ICL achieves remarkable performance, prior studies of its scaling behavior have mainly focused on non-reasoning tasks.
+            We study many-shot ICL on reasoning tasks, with a particular focus on many-shot chain-of-thought in-context learning (CoT-ICL).
+            Analyzing across non-reasoning and reasoning tasks and across non-reasoning and reasoning-oriented LLMs, we identify several distinctive properties of many-shot CoT-ICL.
+            We further interpret these findings by viewing many-shot CoT-ICL as <strong>in-context test-time learning</strong> rather than scaled pattern matching, and suggest two principles: (i) demonstrations should be easy for the target model to understand, and (ii) they should be ordered to support a smooth conceptual progression.
+            Guided by the principle, we propose <strong>Curvilinear Demonstration Selection (CDS)</strong>, a simple ordering method that yields up to a 5.42 percentage-point gain on a math task with 64 demonstrations.
+            Overall, our results reframe the long context window from a retrieval buffer into a <strong>structured curriculum</strong> for in-context test-time learning.
           </p>
         </div>
       </div>
     </div>
-    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Three Properties of Many-Shot CoT-ICL</h2>
+        <div class="columns is-centered" style="margin-top: 1.5rem;">
+          <div class="column is-4">
+            <div class="highlight-card has-text-justified">
+              <span class="stage-chip">Property i</span>
+              <h3 class="title is-5">Setting-Dependent Scaling</h3>
+              <p>Increasing CoT demonstrations is <strong>unstable for non-reasoning LLMs</strong> and benefits mainly reasoning-oriented LLMs.</p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="highlight-card has-text-justified">
+              <span class="stage-chip">Property ii</span>
+              <h3 class="title is-5">Similarity Fails on Reasoning</h3>
+              <p><strong>Retrieval remains useful</strong>, but standard semantic-similarity retrieval is unreliable for reasoning tasks because surface similarity poorly predicts procedural (CoT) compatibility.</p>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="highlight-card has-text-justified">
+              <span class="stage-chip">Property iii</span>
+              <h3 class="title is-5">Order-Scaling Effect</h3>
+              <p>Performance <strong>variance grows</strong> with more CoT demonstrations, making the <em>order</em> of demonstrations a first-class concern.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Two Principles for Many-Shot CoT</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            Viewing many-shot CoT-ICL as in-context test-time learning suggests that demonstrations should form a
+            learnable curriculum, not merely a large retrieved set. We derive two practical principles:
+          </p>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-6">
+            <div class="highlight-card has-text-justified">
+              <span class="stage-chip">Principle 1</span>
+              <h3 class="title is-5">Target-Model Understandability</h3>
+              <p>Select demonstrations whose reasoning traces are <strong>easy for the target model to understand and follow</strong>. A demonstration is not useful merely because its question is semantically similar to the query.</p>
+            </div>
+          </div>
+          <div class="column is-6">
+            <div class="highlight-card has-text-justified">
+              <span class="stage-chip">Principle 2</span>
+              <h3 class="title is-5">Smooth Conceptual Progression</h3>
+              <p>Order demonstrations so their reasoning forms a <strong>smooth conceptual trajectory</strong>, avoiding abrupt shifts that increase path dependence and order sensitivity.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Curvilinear Demonstration Selection (CDS)</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            Motivated by the correlation between embedding-space <em>curvature</em> and performance, CDS constructs an
+            ordering of many-shot CoT demonstrations that produces a <strong>smooth trajectory in embedding space</strong>,
+            avoiding abrupt transitions between successive demonstrations. It approximates the combinatorial optimum with a
+            lightweight TSP heuristic (nearest-neighbor + 2-opt), taking under a minute on a standard CPU for up to 128 demonstrations.
+          </p>
+        </div>
+        <div class="paper-figure">
+          <img src="./static/images/CDS.png" alt="Curvilinear Demonstration Selection">
+          <p class="figure-caption has-text-centered">CDS seeks a low-curvature ordering of demonstrations, yielding a smoother conceptual progression.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">CDS Results</h2>
+        <div class="content has-text-justified" style="max-width: 62rem; margin: 0 auto 1.5rem auto;">
+          <p>
+            CDS is robust across tasks, embedding models, and target LLMs (gpt-5.2 and Qwen3-14B), and across demonstration
+            counts (16&ndash;128). <span style="font-variant: small-caps;">CDS<sub>bge</sub></span> swaps the ordering embedder for bge-m3.
+          </p>
+        </div>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th class="rowhead">Task</th><th class="rowhead">Model</th><th class="rowhead">Method</th>
+              <th>16</th><th>32</th><th>64</th><th>128</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="rowhead" rowspan="4">number_theory</td><td class="rowhead" rowspan="2">gpt-5.2</td><td class="rowhead">origin</td><td>89.63</td><td>91.11</td><td>88.56</td><td>91.48</td></tr>
+            <tr><td class="rowhead">CDS</td><td>89.26</td><td class="best">92.59</td><td class="best">92.04</td><td class="best">91.85</td></tr>
+            <tr><td class="rowhead" rowspan="2">Qwen3-14B</td><td class="rowhead">origin</td><td>86.67</td><td>87.96</td><td>86.30</td><td>90.93</td></tr>
+            <tr><td class="rowhead">CDS</td><td>85.56</td><td>87.85</td><td class="best">87.78</td><td>90.74</td></tr>
+            <tr><td class="rowhead" rowspan="4">geometry</td><td class="rowhead" rowspan="2">gpt-5.2</td><td class="rowhead">origin</td><td>75.99</td><td>74.74</td><td>75.37</td><td>75.78</td></tr>
+            <tr><td class="rowhead">CDS</td><td class="best">81.21</td><td class="best">78.08</td><td class="best">80.79</td><td class="best">75.99</td></tr>
+            <tr><td class="rowhead" rowspan="2">Qwen3-14B</td><td class="rowhead">origin</td><td>66.18</td><td>65.76</td><td>65.14</td><td>73.07</td></tr>
+            <tr><td class="rowhead">CDS</td><td>65.55</td><td class="best">68.27</td><td class="best">68.89</td><td class="best">73.90</td></tr>
+            <tr><td class="rowhead" rowspan="4">DetectiveQA</td><td class="rowhead" rowspan="2">gpt-5.2</td><td class="rowhead">origin</td><td>80.52</td><td>82.47</td><td>83.77</td><td>85.71</td></tr>
+            <tr><td class="rowhead">CDS</td><td>80.52</td><td class="best">83.12</td><td class="best">85.06</td><td class="best">88.31</td></tr>
+            <tr><td class="rowhead" rowspan="2">Qwen3-14B</td><td class="rowhead">origin</td><td>75.97</td><td>74.03</td><td>70.78</td><td>72.73</td></tr>
+            <tr><td class="rowhead">CDS</td><td class="best">76.62</td><td class="best">75.32</td><td class="best">73.38</td><td class="best">75.32</td></tr>
+          </tbody>
+        </table>
+        <p class="is-size-7" style="margin-top: 0.75rem; color: var(--muted);">Accuracy (%) at 16/32/64/128 demonstrations. Bold marks CDS improvements over origin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background-color: var(--soft-bg);">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Takeaway</h2>
+        <div class="tldr-box has-text-justified">
+          <p>
+            Many-shot CoT-ICL is better understood as <strong>in-context test-time learning</strong> than as scaled pattern
+            matching. Two practical principles follow: choose demonstrations that are <strong>easy for the target model to
+            understand</strong>, and <strong>order them</strong> for a smooth conceptual progression. CDS operationalizes the
+            second principle and turns the long context window into a <strong>structured curriculum</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content has-text-centered">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre class="bibtex">@article{chung2026manyshot,
+  title     = {Many-Shot CoT-ICL: Making In-Context Learning Truly Learn},
+  author    = {Chung, Tsz Ting and Liu, Lemao and Yu, Mo and Yeung, Dit-Yan},
+  journal   = {arXiv preprint arXiv:2605.13511},
+  year      = {2026}
+}</pre>
   </div>
 </section>
 
 
-
 <footer class="footer">
   <div class="container">
-    <!-- <div class="content has-text-centered">
-      <a class="icon-link"
-         href="./static/videos/nerfies_paper.pdf">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div> -->
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content">
-          <p>
-            <center>The website template was adapted from <a href="https://nerfies.github.io/">Nerfies</a>. We thank the authors for sharing the templates.
-            </center>
-          </p>
+          <p><center>The website template was adapted from <a href="https://nerfies.github.io/">Nerfies</a>. We thank the authors for sharing the templates.</center></p>
         </div>
       </div>
     </div>
