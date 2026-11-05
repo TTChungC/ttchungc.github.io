@@ -9,14 +9,12 @@ author_profile: true
 
 **The Hong Kong University of Science and Technology**<br>
 *Ph.D. candidate*<br>
-Sep 2021 -- Present<br>
 Advisor: [Prof. Dit-Yan Yeung](https://sites.google.com/view/dyyeung/home)<br>
 Supported by the [Hong Kong Ph.D. Fellowship](https://cerg1.ugc.edu.hk/hkpfs/index.html).
 
 **The Chinese University of Hong Kong**<br>
 *Bachelor of Science in Computer Science*<br>
-First Class Honors, ELITE Stream<br>
-Sep 2017 -- Jun 2021
+First Class Honors, ELITE Stream
 
 ## Internship
 
