@@ -11,8 +11,8 @@ A PDF version of my CV is available [here](/files/Chung_Tsz_Ting_CV.pdf).
 
 Education
 ======
-* Ph.D. candidate, Computer Science and Engineering, The Hong Kong University of Science and Technology, Sep 2021 -- Present
-* B.S. in Computer Science, The Chinese University of Hong Kong, Sep 2017 -- Jun 2021
+* Ph.D. candidate, Computer Science and Engineering, The Hong Kong University of Science and Technology
+* B.S. in Computer Science, The Chinese University of Hong Kong
 
 Experience
 ======
