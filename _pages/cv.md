@@ -16,10 +16,10 @@ Education
 
 Experience
 ======
-* WeChat AI, Tencent, Pattern Recognition Center, May 2025 -- Present
-* Tencent AI Lab, NLP Group, Nov 2023 -- Sep 2024
-* Hospital Authority, AI Lab, Jan 2021 -- Jul 2021
-* The Chinese University of Hong Kong, Stanley Ho Big Data Decision Analytics Research Centre, Jun 2020 -- Sep 2020
+* WeChat AI, Tencent, Pattern Recognition Center, 2026
+* Tencent AI Lab, NLP Group, 2024
+* Hospital Authority, AI Lab, 2021
+* The Chinese University of Hong Kong, Stanley Ho Big Data Decision Analytics Research Centre, 2020
 
 Publications
 ======
@@ -27,8 +27,7 @@ See the [Publications](/publications/) page.
 
 Awards
 ======
-* Hong Kong Ph.D. Fellowship, 2021--Now
-* Outstanding PG Teaching Assistant Honorable Mention, 2024--2025
-* Professor Samuel Chanson Best PGTA Award, 2021--2
----
-edBird Ph.D. Scholarship, 2021--2022
+* Hong Kong Ph.D. Fellowship, 2026
+* Outstanding PG Teaching Assistant Honorable Mention, 2025
+* Professor Samuel Chanson Best PGTA Award, 2022
+* RedBird Ph.D. Scholarship, 2022

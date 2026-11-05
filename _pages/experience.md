@@ -20,20 +20,20 @@ First Class Honors, ELITE Stream
 
 **Tencent**<br>
 Hunyuan Team<br>
-May 2026 -- Now
+2026
 
 **Tencent**<br>
 WeChat AI<br>
-May 2025 -- May 2026
+2026
 
 **Tencent AI Lab**<br>
 [NLP Group](https://ai.tencent.com/ailab/nlp/en/index.html)<br>
-Nov 2023 -- Sep 2024
+2024
 
 **Hospital Authority**<br>
 [AI Lab](https://innovation.ha.org.hk/)<br>
-Jan 2021 -- Jul 2021
+2021
 
 **The Chinese University of Hong Kong**<br>
 [Stanley Ho Big Data Decision Analytics Research Centre](https://bdda.cuhk.edu.hk/)<br>
-Jun 2020 -- Sep 2020
+2020
