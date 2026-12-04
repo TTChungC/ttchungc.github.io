@@ -18,11 +18,18 @@ Supported by the [Hong Kong Ph.D. Fellowship](https://cerg1.ugc.edu.hk/hkpfs/ind
 First Class Honors, ELITE Stream<br>
 Sep 2017 -- Jun 2021
 
+## Work Experience
+
+**Tencent Hunyuan**<br>
+*Senior Researcher*<br>
+Dec 2026 -- Now<br>
+Working on Chat Model and Agent Memory.
+
 ## Internship
 
 **Tencent**<br>
 Hunyuan Team<br>
-May 2026 -- Now
+May 2026 -- Nov 2026
 
 **Tencent**<br>
 WeChat AI<br>

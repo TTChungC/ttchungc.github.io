@@ -7,11 +7,11 @@ redirect_from:
   - /about.html
 ---
 
-I am a Ph.D. candidate in the Department of Computer Science and Engineering at [The Hong Kong University of Science and Technology](http://www.ust.hk/), supervised by [Prof. Dit-Yan Yeung](https://sites.google.com/view/dyyeung/home).
+I am a Senior Researcher at Tencent Hunyuan, working on Chat Model and Agent Memory.
+
+My doctoral research in the Department of Computer Science and Engineering at [The Hong Kong University of Science and Technology](http://www.ust.hk/) is supervised by [Prof. Dit-Yan Yeung](https://sites.google.com/view/dyyeung/home).
 
 Previously, I graduated with first class honors from the Department of Computer Science and Engineering at [The Chinese University of Hong Kong](https://www.cuhk.edu.hk/chinese/index.html).
-
-My research interests include natural language processing and its applications. Currently, I mainly focus on analysing the reasoning ability of LLM and enhance it with training.
 
 I am deeply grateful to Associate Professor [Lemao Liu](https://lemaoliu.github.io/), Principal Researcher [Mo Yu](https://sites.google.com/site/moyunlp/), and Professor [Dit-Yan Yeung](https://sites.google.com/view/dyyeung/home) for their invaluable guidance and support throughout my academic journey.
 
