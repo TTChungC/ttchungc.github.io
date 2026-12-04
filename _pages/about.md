@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a Senior Researcher at Tencent Hunyuan, working on Chat Model and Agent Memory.
+I am a Senior Researcher at Tencent Hunyuan Foundation Model Team, working on Chat Model and Agent Memory.
 
 My doctoral research in the Department of Computer Science and Engineering at [The Hong Kong University of Science and Technology](http://www.ust.hk/) is supervised by [Prof. Dit-Yan Yeung](https://sites.google.com/view/dyyeung/home).
 

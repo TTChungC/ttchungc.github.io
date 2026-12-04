@@ -18,7 +18,7 @@ First Class Honors, ELITE Stream
 
 ## Work Experience
 
-**Tencent Hunyuan**<br>
+**Tencent Hunyuan Foundation Model Team**<br>
 *Senior Researcher*<br>
 Dec 2026 -- Now<br>
 Working on Chat Model and Agent Memory.

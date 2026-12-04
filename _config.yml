@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Tsz Ting Chung"
 title_separator          : "-"
 name                     : &name "Tsz Ting Chung"
-description              : &description "Tsz Ting Chung - Senior Researcher at Tencent Hunyuan, working on Chat Model and Agent Memory"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "Tsz Ting Chung - Senior Researcher at Tencent Hunyuan Foundation Model Team, working on Chat Model and Agent Memory"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://ttchungc.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -26,9 +26,9 @@ author:
   avatar           : "profile.jpg"
   name             : "Tsz Ting Chung"
   pronouns         : # example: "she/her"  
-  bio              : "Senior Researcher at Tencent Hunyuan. Chat Model and Agent Memory."
+  bio              : "Senior Researcher at Tencent Hunyuan Foundation Model Team. Chat Model and Agent Memory."
   location         : "Hong Kong"
-  employer         : "Tencent Hunyuan"
+  employer         : "Tencent Hunyuan Foundation Model Team"
   uri              : # URL
   email            : "ttchungac@connect.ust.hk" 
 
