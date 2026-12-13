@@ -1,0 +1,38 @@
+<style>
+#tt-profile{--ink:#182f40;--sea:#156b74;--soft:#526673;--rule:#dbe6e8;--panel:#edf6f5;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;container-type:inline-size}
+html[data-theme="dark"] #tt-profile{--ink:#fafafa;--sea:#a1e6df;--soft:#e0e5e7;--rule:#737e80;--panel:#323e40}
+#tt-profile a{color:var(--sea);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#tt-profile a:hover{text-decoration-thickness:2px}
+#tt-profile .period,#tt-profile h2{font:650 12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sea);letter-spacing:1.6px;text-transform:uppercase;margin:0;padding:0;border:0}
+#tt-profile h2{margin:28px 0 13px;display:flex;align-items:center;gap:15px}
+#tt-profile h2:after{content:"";height:1px;background:var(--rule);flex:1}
+#tt-profile b{font-weight:600;color:var(--ink)}
+#tt-profile .detail{font-size:14px;color:var(--soft);margin-top:4px}
+#tt-profile .entry{display:grid;grid-template-columns:58px 1fr;position:relative;padding-bottom:15px;font-size:15px}
+#tt-profile .entry time{color:var(--soft);font-variant-numeric:tabular-nums}
+#tt-profile .entry>div{padding-left:20px;position:relative}
+#tt-profile .entry:not(:last-child)>div:after{content:"";position:absolute;background:var(--rule);width:1px;left:3px;top:15px;bottom:-7px}
+#tt-profile .entry>div:before{content:"";position:absolute;left:0;top:7px;background:var(--sea);width:7px;height:7px;border-radius:50%}
+#tt-profile .entry span{color:var(--soft);display:block;font-size:14px}
+#tt-profile{overflow-wrap:anywhere}
+#tt-profile h2:first-child{margin-top:16px}
+#tt-profile .intro{margin:18px 0 0;font-size:15px}
+#tt-profile h3{margin:0;padding:0;font:600 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+#tt-profile h3 a,#tt-profile .entry b a{color:inherit;text-decoration:none}
+#tt-profile h3 a:hover,#tt-profile .entry b a:hover{color:var(--sea);text-decoration:underline}
+#tt-profile .paper{padding:16px 0;border-bottom:1px solid var(--rule)}
+#tt-profile .paper:has(+h2),#tt-profile .paper:last-child{border:0}
+#tt-profile h2+.paper{padding-top:0}
+#tt-profile .paper .period{margin-bottom:5px}
+#tt-profile .paper p{color:var(--soft);margin:6px 0 0;font-size:14px}
+#tt-profile .paper strong{color:var(--ink)}
+#tt-profile .paper sup{vertical-align:super;font-size:10px}
+#tt-profile .paper .resources{margin-top:8px;word-spacing:3px}
+#tt-profile .resources a{word-spacing:normal}
+#tt-profile .compact{padding:12px 0;font-size:15px}
+#tt-profile .compact h3,#tt-profile .compact h3 a{font:inherit}
+#tt-profile .compact .detail{font-size:inherit;margin-top:3px}
+#tt-profile .entry{padding-bottom:19px}
+#tt-profile .entry span{margin-top:3px}
+@container(max-width:420px){#tt-profile .entry{grid-template-columns:47px 1fr}}
+</style>
