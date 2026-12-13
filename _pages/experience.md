@@ -1,5 +1,6 @@
 ---
 layout: archive
+hide_title: true
 title: "Experience"
 permalink: /experience/
 author_profile: true
