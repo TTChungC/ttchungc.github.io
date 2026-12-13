@@ -41,7 +41,7 @@ html[data-theme="dark"] #tt-career{--ink:#fafafa;--sea:#a1e6df;--soft:#e0e5e7;--
 <div class="detail">Computer Science · First Class Honors · ELITE Stream</div></div></div>
 <h2 id="internship">Internships</h2>
 <div class="entry"><time>2026</time><div><b>Tencent</b><span>Hunyuan Team</span></div></div>
-<div class="entry"><time>2026</time><div><b>Tencent</b><span>WeChat AI</span></div></div>
+<div class="entry"><time>2025</time><div><b>Tencent</b><span>WeChat AI</span></div></div>
 <div class="entry"><time>2024</time><div><b>Tencent AI Lab</b><span><a href="https://ai.tencent.com/ailab/nlp/en/index.html">NLP Group</a></span></div></div>
 <div class="entry"><time>2021</time><div><b>Hospital Authority</b><span><a href="https://innovation.ha.org.hk/">AI Lab</a></span></div></div>
 <div class="entry"><time>2020</time><div><b>The Chinese University of Hong Kong</b><span><a href="https://bdda.cuhk.edu.hk/">Stanley Ho Big Data Decision Analytics Research Centre</a></span></div></div>
