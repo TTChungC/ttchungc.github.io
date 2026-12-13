@@ -1,5 +1,6 @@
 ---
 layout: archive
+hide_title: true
 title: "Awards"
 permalink: /awards/
 author_profile: true
