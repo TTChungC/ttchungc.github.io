@@ -5,10 +5,11 @@ permalink: /experience/
 author_profile: true
 ---
 <style>
-#tt-career{--ink:light-dark(#182f40,#e1eff5);--sea:light-dark(#156b74,#85ded6);--soft:light-dark(#526673,#b1c3ce);--rule:light-dark(#dbe6e8,#364852);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;container-type:inline-size}
+#tt-career{--ink:#182f40;--sea:#156b74;--soft:#526673;--rule:#dbe6e8;--panel:#edf6f5;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;container-type:inline-size}
+html[data-theme="dark"] #tt-career{--ink:#fafafa;--sea:#a1e6df;--soft:#e0e5e7;--rule:#737e80;--panel:#323e40}
 #tt-career a{color:var(--sea);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 #tt-career a:hover{text-decoration-thickness:2px}
-#tt-career .position{background:light-dark(#edf6f5,#163439);padding:22px 24px;border-radius:10px;position:relative;overflow:hidden;isolation:isolate}
+#tt-career .position{background:var(--panel);padding:22px 24px;border-radius:10px;position:relative;overflow:hidden;isolation:isolate}
 #tt-career .position:after{content:"";position:absolute;inset:0 0 0 auto;width:32%;background:repeating-radial-gradient(ellipse at 110% 115%,transparent 0 9px,var(--sea) 10px,transparent 11px);opacity:.16;mask-image:linear-gradient(90deg,transparent,black);z-index:-1}
 #tt-career .period,#tt-career h2{font:650 12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sea);letter-spacing:1.6px;text-transform:uppercase;margin:0;padding:0;border:0}
 #tt-career h2{margin:28px 0 13px;display:flex;align-items:center;gap:15px}
