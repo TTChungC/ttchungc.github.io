@@ -26,9 +26,9 @@ author:
   avatar           : "profile.jpg"
   name             : "Tsz Ting Chung"
   pronouns         : # example: "she/her"  
-  bio              : "Senior Researcher at Tencent Hunyuan Foundation Model Team. Chat Model and Agent Memory."
+  bio              : "Senior Researcher at Tencent Hy Team."
   location         : "Hong Kong"
-  employer         : "Tencent Hunyuan Foundation Model Team"
+  employer         :
   uri              : # URL
   email            : "ttchungac@connect.ust.hk" 
 
