@@ -15,7 +15,6 @@ redirect_from:
 <div class="paper compact"><h3><a href="https://ttchungc.github.io/projects/insightemb/">InsightEmb: Learning Action-Intent Embeddings for Agentic Insight Retrieval</a></h3><div class="detail">In Submission · Agentic Retrieval</div></div>
 <div class="paper compact"><h3><a href="https://gorov.github.io/prelude/index.html">PRELUDE: A Benchmark Designed to Require Global Comprehension and Reasoning over Long Contexts</a></h3><div class="detail">Preprint · Measure of AGI</div></div>
 <div class="paper compact"><h3><a href="https://ttchungc.github.io/projects/manyshot-cot/">Many-Shot CoT-ICL: Making In-Context Learning Truly Learn</a></h3><div class="detail">ICML 2026 · Many-shot CoT-ICL</div></div>
-<div class="paper compact"><h3><a href="https://ttchungc.github.io/projects/divlogiceval/">DivLogicEval: A Framework for Benchmarking Logical Reasoning Evaluation in Large Language Models</a></h3><div class="detail">EMNLP 2025 · Logic Evaluation</div></div>
 <div class="paper compact"><h3><a href="https://physico-benchmark.github.io/">The Stochastic Parrot on LLMs Shoulder: A Summative Assessment of Physical Concept Understanding</a></h3><div class="detail">NAACL 2025 (Oral) · Measure of AGI</div></div>
 
 </div>
