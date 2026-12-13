@@ -10,7 +10,7 @@ redirect_from:
 
 {% include profile-style.html %}
 <style>
-.archive:has(#tt-profile) .page__title{font:600 22px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.6px;margin:0 0 12px;padding:0}
+.archive:has(#tt-profile) .page__title{font:400 26px/1.2 Baskerville,Georgia,serif;letter-spacing:-.2px;margin:0 0 12px;padding:0}
 #tt-profile{font-family:Inter,system-ui,sans-serif;max-width:860px;display:flow-root;--ink:#1e3341;--soft:#506473;--sea:#146d71;--rule:#dbe6e8}
 html[data-theme="dark"] #tt-profile{--ink:#f5f6f6;--soft:#d2dada;--sea:#a1e6df;--rule:#656e70}
 #tt-profile .intro{font-size:15px;line-height:1.5;margin:0;color:var(--ink)}
